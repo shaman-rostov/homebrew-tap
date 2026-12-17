@@ -6,9 +6,9 @@
 # Commits the change in this tap but does not push it: push only after the GitHub release with
 # that DMG is published, or `brew install` would fail its checksum or download.
 set -euo pipefail
-cd "${0:A:h}"
 (( $# == 3 )) || { echo "usage: $0 <cask> <version> <dmg>" >&2; exit 2; }
-cask=Casks/$1.rb version=$2 dmg=$3
+cask=Casks/$1.rb version=$2 dmg=${3:A}
+cd "${0:A:h}"
 [[ -f $cask ]] || { echo "error: no $cask" >&2; exit 1; }
 [[ -f $dmg ]] || { echo "error: no $dmg" >&2; exit 1; }
 [[ -z $(git status --porcelain -- "$cask") ]] || { echo "error: $cask has uncommitted changes" >&2; exit 1; }
